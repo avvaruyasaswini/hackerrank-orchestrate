@@ -1,0 +1,12 @@
+pandas>=2.0
+pillow>=9.0
+python-dotenv>=1.0
+google-generativeai>=0.13.0
+tqdm>=4.0
+
+# Notes:
+# - pandas: CSV reading and tabular data handling
+# - pillow (PIL): load local images to send to Gemini or inspect metadata
+# - python-dotenv: load API key from .env during local development
+# - google-generativeai: Google GenAI Python client (Gemini Vision access)
+# - tqdm: optional progress display for multi-image runs (kept minimal)
