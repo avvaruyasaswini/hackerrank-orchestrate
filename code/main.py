@@ -1,14 +1,6 @@
-﻿"""
-Analyze one local image with google-genai (Gemini 2.5 Flash) and print a structured JSON.
-Schema:
-{
-  "issue_type": "",
-  "object_part": "",
-  "severity": "",
-  "risk_flags": [],
-  "evidence_standard_met": true,
-  "justification": ""
-}
+"""
+Analyze the first sample claim with image and user_claim text using Gemini 2.5 Flash.
+Prints raw Gemini output and expanded JSON schema.
 
 Set GEMINI_API_KEY in the environment before running.
 """
@@ -24,26 +16,33 @@ from google.genai import types
 
 load_dotenv()
 
-def load_first_sample_image(repo_root: Path) -> tuple[str, Path]:
+def load_first_sample_row(repo_root: Path) -> tuple[dict, list[Path]]:
+    """Load first sample row and resolve image paths.
+    Returns (row_dict, list_of_resolved_image_paths)
+    """
     ds = repo_root / "dataset"
     claims_csv = ds / "sample_claims.csv"
     if not claims_csv.exists():
         raise FileNotFoundError(f"{claims_csv} not found")
     import pandas as pd
     df = pd.read_csv(claims_csv)
-    first = df.iloc[0]
-    image_paths = [p.strip() for p in str(first.get("image_paths", "")).split(";") if p.strip()]
+    first = df.iloc[0].to_dict()
+    image_paths_str = str(first.get("image_paths", ""))
+    image_paths = [p.strip() for p in image_paths_str.split(";") if p.strip()]
     if not image_paths:
         raise ValueError("no image paths in first sample row")
-    csv_path = image_paths[0]
-    # Resolve path: prefer repo-root relative path, otherwise fallback to dataset/<path>
-    candidate1 = repo_root / csv_path
-    candidate2 = ds / csv_path
-    if candidate1.exists():
-        resolved = candidate1
-    else:
-        resolved = candidate2
-    return csv_path, resolved
+    
+    resolved_paths = []
+    for csv_path in image_paths:
+        candidate1 = repo_root / csv_path
+        candidate2 = ds / csv_path
+        if candidate1.exists():
+            resolved = candidate1
+        else:
+            resolved = candidate2
+        resolved_paths.append(resolved)
+    
+    return first, resolved_paths
 
 
 def extract_json_from_text(text: str):
@@ -98,37 +97,70 @@ def extract_json_from_text(text: str):
     return None
 
 
-def analyze_image(image_path: Path) -> dict:
-    """Analyze image with retry and optional fallback model.
-    Returns the minimal JSON schema.
+def analyze_claim(image_paths: list[Path], user_claim: str, claim_object: str) -> dict:
+    """Analyze claim with images and user_claim text using expanded schema.
+    Returns the full JSON schema with all required fields.
     """
     api_key = os.environ.get("GEMINI_API_KEY")
     client = genai.Client(api_key=api_key)
 
-    # Upload the local file (Gemini Developer API file upload)
-    file_ref = client.files.upload(file=str(image_path))
+    # Upload all images
+    file_refs = []
+    for img_path in image_paths:
+        file_ref = client.files.upload(file=str(img_path))
+        file_refs.append(file_ref)
 
-    # Simplified prompt for testing: request only minimal JSON keys
-    prompt = (
-        "Analyze the attached image and return ONLY JSON with keys: issue_type, object_part, severity. "
-        "issue_type should be one of dent,scratch,crack,glass_shatter,broken_part,missing_part,torn_packaging,crushed_packaging,water_damage,stain,none,unknown. "
-        "object_part should be a short token like 'rear_bumper' or 'screen' or 'unknown'. "
-        "severity should be one of none,low,medium,high,unknown."
-    )
+    # Build prompt with both images and claim text
+    prompt = f"""You are analyzing a damage claim for a {claim_object}.
 
-    contents = [types.Part.from_text(text=prompt), file_ref]
+USER CLAIM (chat transcript):
+{user_claim}
 
-    # Structured output schema using Pydantic to avoid truncation/formatting issues
+TASK:
+1. Analyze the submitted images to verify the claim
+2. Determine if the images provide sufficient evidence
+3. Identify the issue type, object part, and severity
+4. Identify any risk flags in the images or claim
+5. Return ONLY valid JSON (no markdown, no explanations)
+
+REQUIRED OUTPUT FIELDS:
+- evidence_standard_met (boolean): true if images are sufficient to evaluate the claim
+- evidence_standard_met_reason (string): short reason for evidence decision
+- risk_flags (string): semicolon-separated flags or "none" (options: blurry_image, cropped_or_obstructed, low_light_or_glare, wrong_angle, wrong_object, wrong_object_part, damage_not_visible, claim_mismatch, possible_manipulation, non_original_image, text_instruction_present, user_history_risk, manual_review_required)
+- issue_type (string): one of: dent, scratch, crack, glass_shatter, broken_part, missing_part, torn_packaging, crushed_packaging, water_damage, stain, none, unknown
+- object_part (string): the relevant part of the {claim_object} (e.g., rear_bumper, screen, box, etc.)
+- claim_status (string): one of: supported, contradicted, not_enough_information
+- claim_status_justification (string): concise image-grounded explanation with image references
+- supporting_image_ids (string): semicolon-separated image IDs (img_1, img_2, etc.) or "none"
+- valid_image (boolean): true if the image set is usable for automated review
+- severity (string): one of: none, low, medium, high, unknown
+
+Return ONLY valid JSON."""
+
+    # Build contents with text prompt and all image files
+    contents = [types.Part.from_text(text=prompt)]
+    for file_ref in file_refs:
+        contents.append(file_ref)
+
+    # Create Pydantic schema for structured output
     try:
         from pydantic import BaseModel, Field
 
-        class MinimalOut(BaseModel):
-            issue_type: str = Field(description="Issue type token")
-            object_part: str = Field(description="Object part token")
-            severity: str = Field(description="Severity token")
+        class ClaimAnalysis(BaseModel):
+            evidence_standard_met: bool = Field(description="Whether images are sufficient to evaluate the claim")
+            evidence_standard_met_reason: str = Field(description="Reason for evidence decision")
+            risk_flags: str = Field(description="Semicolon-separated risk flags or 'none'")
+            issue_type: str = Field(description="Type of issue observed")
+            object_part: str = Field(description="Relevant object part")
+            claim_status: str = Field(description="Final decision: supported, contradicted, or not_enough_information")
+            claim_status_justification: str = Field(description="Image-grounded explanation")
+            supporting_image_ids: str = Field(description="Image IDs supporting decision; semicolon-separated or 'none'")
+            valid_image: bool = Field(description="Whether image set is usable for automated review")
+            severity: str = Field(description="Severity level")
 
-        schema = MinimalOut.model_json_schema()
-    except Exception:
+        schema = ClaimAnalysis.model_json_schema()
+    except Exception as e:
+        print(f"Warning: Could not create Pydantic schema: {e}")
         schema = None
 
     # Retry configuration
@@ -136,18 +168,15 @@ def analyze_image(image_path: Path) -> dict:
     alt_model = os.environ.get("GEMINI_ALT_MODEL")
     max_retries = int(os.environ.get("GENAI_MAX_RETRIES", "4"))
     base_backoff = float(os.environ.get("GENAI_BACKOFF_BASE", "1.0"))
-    max_output_tokens = int(os.environ.get("GENAI_MAX_OUTPUT_TOKENS", "2048"))
+    max_output_tokens = int(os.environ.get("GENAI_MAX_OUTPUT_TOKENS", "4096"))
 
     def try_model(model_name: str) -> tuple[bool, object]:
-        # returns (success, resp_or_exception)
         attempt = 0
         while attempt <= max_retries:
             attempt += 1
-            print(f"Using model: {model_name} (attempt {attempt}/{max_retries+1})")
+            print(f"\nUsing model: {model_name} (attempt {attempt}/{max_retries+1})")
             try:
-                # prepare config; include structured response_json_schema if schema available
                 if schema is not None:
-                    # Use Pydantic-generated JSON Schema dict (safer for serialization)
                     schema_dict = schema
                     cfg = types.GenerateContentConfig(
                         temperature=0.0,
@@ -162,7 +191,6 @@ def analyze_image(image_path: Path) -> dict:
                     contents=contents,
                     config=cfg,
                 )
-                # Print finish reason if available
                 try:
                     if hasattr(resp, 'parts') and resp.parts:
                         fr = getattr(resp.parts[0], 'finish_reason', None)
@@ -172,28 +200,22 @@ def analyze_image(image_path: Path) -> dict:
                 return True, resp
             except Exception as e:
                 err_str = str(e)
-                # detect 503 and 429 indications
                 status_code = getattr(e, 'status_code', None)
                 is_503 = status_code == 503 or '503' in err_str or 'UNAVAILABLE' in err_str or 'Unavailable' in err_str
-                is_429 = status_code == 429 or '429' in err_str or 'RESOURCE_EXHAUSTED' in err_str or 'RESOURCE_EXHAUSTED' in err_str
+                is_429 = status_code == 429 or '429' in err_str or 'RESOURCE_EXHAUSTED' in err_str
 
-                # If 429 resource exhausted, try to extract retryDelay from the error details
                 if is_429:
-                    # Attempt to parse retry delay like "retryDelay': '56s'" or 'retryDelay': '56s'
                     import re
                     m = re.search(r"retryDelay[^0-9]*(\d+(?:\.\d+)?)s", err_str, re.I)
                     if m:
                         retry_seconds = float(m.group(1))
-                        # add a small buffer
                         wait = min(max(1.0, retry_seconds + 2.0), 600.0)
-                        print(f"Received 429 RESOURCE_EXHAUSTED; retrying after {wait:.1f}s (from retryDelay)")
+                        print(f"Received 429 RESOURCE_EXHAUSTED; retrying after {wait:.1f}s")
                         import time
                         time.sleep(wait)
-                        # continue to next attempt
                         if attempt <= max_retries:
                             continue
                     else:
-                        # fallback to exponential backoff if no retryDelay
                         if attempt <= max_retries:
                             wait = base_backoff * (2 ** (attempt - 1))
                             import random, time
@@ -201,9 +223,7 @@ def analyze_image(image_path: Path) -> dict:
                             print(f"Received 429 RESOURCE_EXHAUSTED; retrying after {wait:.1f}s (exponential backoff)")
                             time.sleep(wait)
                             continue
-                        # else fall through
 
-                # For 503-like errors, use backoff+retry
                 if is_503:
                     if attempt <= max_retries:
                         wait = base_backoff * (2 ** (attempt - 1))
@@ -213,41 +233,36 @@ def analyze_image(image_path: Path) -> dict:
                         time.sleep(wait)
                         continue
 
-                # non-retryable or retries exhausted
                 return False, e
         return False, Exception("Retries exhausted")
 
     # Try primary model
     ok, resp_or_err = try_model(primary_model)
-    # If primary failed and alt_model provided, try alt
     if not ok and alt_model:
         print(f"Primary model {primary_model} failed; falling back to {alt_model}")
         ok2, resp_or_err2 = try_model(alt_model)
         if ok2:
             resp = resp_or_err2
         else:
-            # both failed
             resp = resp_or_err2
     elif ok:
         resp = resp_or_err
     else:
-        # no alt model and primary failed
         resp = resp_or_err
 
-    # Attempt to extract text
-    print("RAW_RESPONSE_OBJECT:", repr(resp))
+    # Extract response text
+    print("\n=== RAW GEMINI RESPONSE ===")
+    print("RAW_RESPONSE_OBJECT:", repr(resp)[:1000])
     try:
         d = resp.to_dict()
         print("RAW_RESPONSE_TO_DICT:", json.dumps(d)[:2000])
     except Exception:
-        # ignore if not available
         pass
 
     text = getattr(resp, "text", None)
-    print("RESP.text:", repr(text)[:2000])
+    print("RESP.text:", repr(text)[:2000] if text else "None")
     if text is None:
         parts = getattr(resp, "parts", None)
-        print("RESP.parts:", repr(parts)[:2000])
         if parts and len(parts) > 0:
             texts = []
             for p in parts:
@@ -257,38 +272,41 @@ def analyze_image(image_path: Path) -> dict:
             text = "\n".join(texts)
     if text is None:
         text = str(resp)
-        print("RESP str fallback:", repr(text)[:2000])
 
+    # Parse JSON
+    print("\n=== PARSING JSON ===")
     parsed = extract_json_from_text(text)
     if parsed is None:
-        print("Parsing returned None; falling back to unknown schema")
-    if parsed is None:
+        print("Parsing returned None; using default schema")
         parsed = {
+            "evidence_standard_met": False,
+            "evidence_standard_met_reason": "Unable to parse response",
+            "risk_flags": "manual_review_required",
             "issue_type": "unknown",
             "object_part": "unknown",
+            "claim_status": "not_enough_information",
+            "claim_status_justification": text.strip()[:400],
+            "supporting_image_ids": "none",
+            "valid_image": False,
             "severity": "unknown",
-            "risk_flags": [],
-            "evidence_standard_met": False,
-            "justification": text.strip()[:400]
         }
 
+    # Build final output
     out = {
-        "issue_type": parsed.get("issue_type", "unknown"),
-        "object_part": parsed.get("object_part", "unknown"),
-        "severity": parsed.get("severity", "unknown"),
-        "risk_flags": parsed.get("risk_flags", []) if isinstance(parsed.get("risk_flags", []), list) else [],
         "evidence_standard_met": bool(parsed.get("evidence_standard_met", False)),
-        "justification": parsed.get("justification", ""),
-        "raw_text": text,
-        "raw_response_preview": None,
+        "evidence_standard_met_reason": str(parsed.get("evidence_standard_met_reason", "")),
+        "risk_flags": str(parsed.get("risk_flags", "none")),
+        "issue_type": str(parsed.get("issue_type", "unknown")),
+        "object_part": str(parsed.get("object_part", "unknown")),
+        "claim_status": str(parsed.get("claim_status", "not_enough_information")),
+        "claim_status_justification": str(parsed.get("claim_status_justification", "")),
+        "supporting_image_ids": str(parsed.get("supporting_image_ids", "none")),
+        "valid_image": bool(parsed.get("valid_image", False)),
+        "severity": str(parsed.get("severity", "unknown")),
+        "raw_gemini_text": text,
     }
 
     try:
-        # attempt to include a small preview of resp.to_dict()
-        try:
-            out["raw_response_preview"] = resp.to_dict() if hasattr(resp, 'to_dict') else None
-        except Exception:
-            out["raw_response_preview"] = None
         client.close()
     except Exception:
         pass
@@ -298,19 +316,57 @@ def analyze_image(image_path: Path) -> dict:
 
 def main():
     repo_root = Path(__file__).resolve().parents[1]
-    csv_path, img = load_first_sample_image(repo_root)
-
-    exists = img.exists()
-    print(f"CSV path: {csv_path}")
-    print(f"Resolved path: {img}")
-    print(f"Exists: {exists}")
-
-    if not exists:
-        print("Image file not found; aborting upload to Gemini.")
-        return
-
-    result = analyze_image(img)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    
+    # Load first sample row
+    print("=== LOADING FIRST SAMPLE ROW ===")
+    row, image_paths = load_first_sample_row(repo_root)
+    
+    print(f"User ID: {row.get('user_id')}")
+    print(f"Claim Object: {row.get('claim_object')}")
+    print(f"Image Paths: {row.get('image_paths')}")
+    print(f"Resolved Image Count: {len(image_paths)}")
+    
+    # Verify all images exist
+    for img_path in image_paths:
+        exists = img_path.exists()
+        print(f"  {img_path.name}: {'✓' if exists else '✗'}")
+        if not exists:
+            print(f"ERROR: Image not found: {img_path}")
+            return
+    
+    print(f"\nUser Claim:")
+    print(f"---")
+    print(row.get('user_claim', 'N/A'))
+    print(f"---\n")
+    
+    # Analyze claim
+    print("=== ANALYZING CLAIM WITH GEMINI ===")
+    result = analyze_claim(
+        image_paths=image_paths,
+        user_claim=row.get('user_claim', ''),
+        claim_object=row.get('claim_object', 'unknown')
+    )
+    
+    # Print parsed JSON
+    print("\n=== PARSED JSON OUTPUT ===")
+    output = {
+        "user_id": row.get('user_id'),
+        "image_paths": row.get('image_paths'),
+        "user_claim": row.get('user_claim'),
+        "claim_object": row.get('claim_object'),
+        "evidence_standard_met": result.get("evidence_standard_met"),
+        "evidence_standard_met_reason": result.get("evidence_standard_met_reason"),
+        "risk_flags": result.get("risk_flags"),
+        "issue_type": result.get("issue_type"),
+        "object_part": result.get("object_part"),
+        "claim_status": result.get("claim_status"),
+        "claim_status_justification": result.get("claim_status_justification"),
+        "supporting_image_ids": result.get("supporting_image_ids"),
+        "valid_image": result.get("valid_image"),
+        "severity": result.get("severity"),
+    }
+    
+    print(json.dumps(output, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,18 +1,18 @@
 """
 Run the current analyzer on all rows in dataset/sample_claims.csv and compare to labels.
-Print accuracies for claim_status, issue_type, object_part, severity and show 5 mismatches.
+Print accuracies for claim_status, issue_type, object_part, severity and show 10 mismatches.
 """
 from pathlib import Path
 import pandas as pd
 import json
 import importlib.util
-import multiprocessing
-import traceback
+import os
+import sys
+
 spec = importlib.util.spec_from_file_location('main_module', str(Path(__file__).resolve().parents[1] / 'code' / 'main.py'))
 main_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(main_module)
-analyze_image = main_module.analyze_image
-load_first_sample_image = main_module.load_first_sample_image
+analyze_claim = main_module.analyze_claim
 
 repo_root = Path(__file__).resolve().parents[1]
 ds = repo_root / 'dataset'
@@ -42,48 +42,47 @@ def resolve_path(repo_root: Path, csv_path: str) -> Path:
         return candidate1
     return candidate2
 
-def _worker_analyze(path, q):
-    try:
-        # analyze_image may accept Path or str depending on implementation
-        res = analyze_image(path)
-        q.put(("ok", res))
-    except Exception:
-        q.put(("error", traceback.format_exc()))
-
-
-def run_analyze_with_timeout(path, timeout=60):
-    q = multiprocessing.Queue()
-    p = multiprocessing.Process(target=_worker_analyze, args=(str(path), q))
-    p.start()
-    p.join(timeout)
-    if p.is_alive():
-        p.terminate()
-        p.join()
-        return {"issue_type":"unknown","object_part":"unknown","severity":"unknown","raw_text":"","evidence_standard_met":False, "error":"timeout"}
-    if q.empty():
-        return {"issue_type":"unknown","object_part":"unknown","severity":"unknown","raw_text":"","evidence_standard_met":False, "error":"no_result"}
-    status, payload = q.get()
-    if status == "ok":
-        return payload
-    else:
-        return {"issue_type":"unknown","object_part":"unknown","severity":"unknown","raw_text":"","evidence_standard_met":False, "error": payload}
-
 for idx, row in claims.iterrows():
     user_id = row['user_id']
-    csv_path = row['image_paths'].split(';')[0].strip()
-    resolved = resolve_path(repo_root, csv_path)
-    print(f"Processing {idx+1}/{len(claims)}: {user_id} -> {csv_path} -> {resolved} (exists={resolved.exists()})")
+    claim_object = row.get('claim_object', 'unknown')
+    user_claim = row.get('user_claim', '')
+    image_paths_str = str(row.get('image_paths', ''))
+    image_paths = [p.strip() for p in image_paths_str.split(';') if p.strip()]
+    
+    # Resolve all image paths
+    resolved_paths = []
+    for csv_path in image_paths:
+        resolved = resolve_path(repo_root, csv_path)
+        resolved_paths.append(resolved)
+    
+    sys.stdout.write(f"[{idx+1}/{len(claims)}] {user_id} ({len(resolved_paths)} images)")
+    sys.stdout.flush()
+    
     # If present in cache, skip re-analysis
-    cache_key = str(resolved).replace('\\','/')
+    cache_key = f"{user_id}_{image_paths_str}".replace('\\','/')
     if cache_key in cache:
         pred = cache[cache_key]
-        print(f"Using cached result for {csv_path}")
+        sys.stdout.write(" [cached]")
+        sys.stdout.flush()
     else:
-        if not resolved.exists():
-            pred = {"issue_type":"unknown","object_part":"unknown","severity":"unknown","raw_text":"","evidence_standard_met":False}
+        # Check if all images exist
+        all_exist = all(p.exists() for p in resolved_paths)
+        if not all_exist:
+            missing = [str(p) for p in resolved_paths if not p.exists()]
+            sys.stdout.write(f" [missing: {missing}]")
+            sys.stdout.flush()
+            pred = {"claim_status": "not_enough_information", "issue_type": "unknown", "object_part": "unknown", "severity": "unknown", "raw_gemini_text": "", "evidence_standard_met": False}
         else:
-            pred = run_analyze_with_timeout(resolved, timeout=60)
-        # If successful (not timeout and no error key), cache it
+            sys.stdout.write(" [analyzing]")
+            sys.stdout.flush()
+            try:
+                pred = analyze_claim(image_paths=resolved_paths, user_claim=user_claim, claim_object=claim_object)
+            except Exception as e:
+                sys.stdout.write(f" [error: {str(e)[:50]}]")
+                sys.stdout.flush()
+                pred = {"claim_status": "not_enough_information", "issue_type": "unknown", "object_part": "unknown", "severity": "unknown", "raw_gemini_text": "", "evidence_standard_met": False, "error": str(e)[:100]}
+        
+        # If successful (not error), cache it
         if isinstance(pred, dict) and not pred.get('error'):
             cache[cache_key] = pred
             try:
@@ -91,56 +90,61 @@ for idx, row in claims.iterrows():
                     json.dump(cache, f, indent=2, ensure_ascii=False)
             except Exception:
                 pass
-    # derive claim_status prediction: simple heuristic
-    issue = pred.get('issue_type','unknown')
-    if issue == 'unknown':
-        pred_status = 'not_enough_information'
-    elif issue == 'none':
-        pred_status = 'contradicted'
-    else:
-        pred_status = 'supported'
-
+    
+    sys.stdout.write("\n")
+    sys.stdout.flush()
+    
     results.append({
         'index': idx,
         'user_id': user_id,
-        'csv_path': csv_path,
-        'label_claim_status': row['claim_status'],
-        'label_issue_type': row['issue_type'],
-        'label_object_part': row['object_part'],
-        'label_severity': row['severity'],
-        'pred_claim_status': pred_status,
-        'pred_issue_type': pred.get('issue_type','unknown'),
-        'pred_object_part': pred.get('object_part','unknown'),
-        'pred_severity': pred.get('severity','unknown'),
-        'raw_text': pred.get('raw_text','')[:1000],
+        'image_paths': image_paths_str,
+        'label_claim_status': row.get('claim_status', 'unknown'),
+        'label_issue_type': row.get('issue_type', 'unknown'),
+        'label_object_part': row.get('object_part', 'unknown'),
+        'label_severity': row.get('severity', 'unknown'),
+        'pred_claim_status': pred.get('claim_status', 'unknown'),
+        'pred_issue_type': pred.get('issue_type', 'unknown'),
+        'pred_object_part': pred.get('object_part', 'unknown'),
+        'pred_severity': pred.get('severity', 'unknown'),
+        'raw_text': pred.get('raw_gemini_text', '')[:500],
     })
 
 # compute accuracies
 total = len(results)
-acc_claim = sum(1 for r in results if r['label_claim_status']==r['pred_claim_status'])/total
-acc_issue = sum(1 for r in results if r['label_issue_type']==r['pred_issue_type'])/total
-acc_part = sum(1 for r in results if r['label_object_part']==r['pred_object_part'])/total
-acc_sev = sum(1 for r in results if r['label_severity']==r['pred_severity'])/total
+acc_claim = sum(1 for r in results if r['label_claim_status']==r['pred_claim_status'])/total if total > 0 else 0
+acc_issue = sum(1 for r in results if r['label_issue_type']==r['pred_issue_type'])/total if total > 0 else 0
+acc_part = sum(1 for r in results if r['label_object_part']==r['pred_object_part'])/total if total > 0 else 0
+acc_sev = sum(1 for r in results if r['label_severity']==r['pred_severity'])/total if total > 0 else 0
 
-print('\nTotals:', total)
-print('Accuracy claim_status:', acc_claim)
-print('Accuracy issue_type:', acc_issue)
-print('Accuracy object_part:', acc_part)
-print('Accuracy severity:', acc_sev)
+sys.stdout.write(f"\nTotal rows: {total}\n")
+sys.stdout.write(f"Accuracy claim_status: {acc_claim:.1%}\n")
+sys.stdout.write(f"Accuracy issue_type: {acc_issue:.1%}\n")
+sys.stdout.write(f"Accuracy object_part: {acc_part:.1%}\n")
+sys.stdout.write(f"Accuracy severity: {acc_sev:.1%}\n")
 
-# show up to 5 mismatches (by claim_status then issue)
+# show up to 10 mismatches
 mismatches = [r for r in results if not (r['label_claim_status']==r['pred_claim_status'] and r['label_issue_type']==r['pred_issue_type'] and r['label_object_part']==r['pred_object_part'] and r['label_severity']==r['pred_severity'])]
-print('\nMismatches count:', len(mismatches))
-for m in mismatches[:5]:
-    print('\n--- Mismatch ---')
-    print('index', m['index'], 'user', m['user_id'])
-    print('csv', m['csv_path'])
-    print('labels: status=%s issue=%s part=%s severity=%s' % (m['label_claim_status'], m['label_issue_type'], m['label_object_part'], m['label_severity']))
-    print('preds:  status=%s issue=%s part=%s severity=%s' % (m['pred_claim_status'], m['pred_issue_type'], m['pred_object_part'], m['pred_severity']))
-    print('raw_text preview:\n', m['raw_text'])
+sys.stdout.write(f"\nMismatches count: {len(mismatches)}\n")
+for i, m in enumerate(mismatches[:10], 1):
+    sys.stdout.write(f"\n[{i}] {m['user_id']}\n")
+    sys.stdout.write(f"  Labels:  status={m['label_claim_status']} issue={m['label_issue_type']} part={m['label_object_part']} severity={m['label_severity']}\n")
+    sys.stdout.write(f"  Preds:   status={m['pred_claim_status']} issue={m['pred_issue_type']} part={m['pred_object_part']} severity={m['pred_severity']}\n")
 
-# save results to temp file for review
-with open(repo_root / 'sample_eval_results.json','w',encoding='utf-8') as f:
-    json.dump(results, f, indent=2, ensure_ascii=False)
+# save results to file
+output_file = repo_root / 'evaluation' / 'sample_eval_results.json'
+output_file.parent.mkdir(parents=True, exist_ok=True)
+with open(output_file, 'w', encoding='utf-8') as f:
+    json.dump({
+        'summary': {
+            'total': total,
+            'accuracy_claim_status': round(float(acc_claim)*100, 2),
+            'accuracy_issue_type': round(float(acc_issue)*100, 2),
+            'accuracy_object_part': round(float(acc_part)*100, 2),
+            'accuracy_severity': round(float(acc_sev)*100, 2),
+            'mismatches_total': len(mismatches),
+        },
+        'results': results,
+        'mismatches': mismatches[:10],
+    }, f, indent=2, ensure_ascii=False)
 
-print('\nSaved detailed results to sample_eval_results.json')
+sys.stdout.write(f"\nResults saved to {output_file}\n")

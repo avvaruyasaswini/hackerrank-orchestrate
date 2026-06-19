@@ -1,3 +1,6 @@
 .env
 __pycache__/
 *.pyc
+evaluation_run.log
+sample_eval_cache.json
+evaluation/*.json
