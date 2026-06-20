@@ -1,0 +1,1149 @@
+Loaded 44 claims from C:\Users\Yasaswini\OneDrive\YASHU\study\projects\hackerrank-orchestrate\dataset\claims.csv
+Already processed: 3 users
+Remaining: 41 users
+
+[ 4/44] user_007        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 503/unavailable; retrying after 1.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""```json
+{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "Image 1 clearly shows the driver's side mirror is present and intact, contradicting the claim if it refers to this mirror. However, the customer refers to \"my side mirror\" (singular), and the passenger's side mirror is not clearly visible in the provided images to verify its condition. Image 2 is irrelevant.",
+  "risk_flags": "wrong_angle;wrong_object;damage_not_visible;claim_mismatch;manual_review_required",
+  "issue_type": "unknown",
+  "object_part": "side_mirror",
+  "claim_status": "not_enough_information",
+  "claim_status_justification": "Image 1 clearly shows the driver's side mirror is present and intact, directly contradicting the claim if it refers to this mirror. However, the customer refers to \"my side mirror\" (singular), and 
+RESP.text: '```json\n{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "Image 1 clearly shows the driver\'s side mirror is present and intact, contradicting the claim if it refers to this mirror. However, the customer refers to \\"my side mirror\\" (singular), and the passenger\'s side mirror is not clearly visible in the provided images to verify its condition. Image 2 is irrelevant.",\n  "risk_flags": "wrong_angle;wrong_object;damage_not_visible;claim_mismatch;manual_review_required",\n  "issue_type": "unknown",\n  "object_part": "side_mirror",\n  "claim_status": "not_enough_information",\n  "claim_status_justification": "Image 1 clearly shows the driver\'s side mirror is present and intact, directly contradicting the claim if it refers to this mirror. However, the customer refers to \\"my side mirror\\" (singular), and the passenger\'s side mirror is not clearly visible in the provided images to verify its condition. Image 2 is irrelevant to the claim.",\n  "supporting_image_ids": "none",\n  "valid_image": true,\n  "severity": "unknown"\n}\n```'
+
+=== PARSING JSON ===
+OK
+[ 5/44] user_008        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""```json
+{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "The image is blurry and contains a watermark, making it unsuitable for detailed damage assessment and raising questions about its authenticity.",
+  "risk_flags": "blurry_image;non_original_image;manual_review_required",
+  "issue_type": "dent",
+  "object_part": "hood",
+  "claim_status": "not_enough_information",
+  "claim_status_justification": "While multiple dents are visible on the car's hood in img_1, the image is too blurry and contains a watermark, preventing a clear and reliable assessment of the damage to fully support the claim.",
+  "supporting_image_ids": "none",
+  "valid_image": false,
+  "severity": "medium"
+}
+```"""
+          ),
+        ],
+        role='model'
+      ),
+      finish_reason=<FinishReason.STOP: 'STOP'>,
+      index=0
+RESP.text: '```json\n{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "The image is blurry and contains a watermark, making it unsuitable for detailed damage assessment and raising questions about its authenticity.",\n  "risk_flags": "blurry_image;non_original_image;manual_review_required",\n  "issue_type": "dent",\n  "object_part": "hood",\n  "claim_status": "not_enough_information",\n  "claim_status_justification": "While multiple dents are visible on the car\'s hood in img_1, the image is too blurry and contains a watermark, preventing a clear and reliable assessment of the damage to fully support the claim.",\n  "supporting_image_ids": "none",\n  "valid_image": false,\n  "severity": "medium"\n}\n```'
+
+=== PARSING JSON ===
+OK
+[ 6/44] user_003        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text='{"evidence_standard_met": false, "evidence_standard_met_reason": "Images do not show the claimed object part (rear bumper).", "risk_flags": "wrong_object_part;wrong_object;claim_mismatch;damage_not_visible", "issue_type": "dent", "object_part": "rear_door;rear_quarter_panel", "claim_status": "not_enough_information", "claim_status_justification": "Neither img_1 nor img_2 shows the rear bumper of the vehicle. img_1 shows a dent on the rear door and quarter panel of a silver car. img_2 shows the front of a different dark-colored car with no visible damage.", "supporting_image_ids": "none", "valid_image": false, "severity": "medium"}'
+          ),
+        ],
+        role='model'
+      ),
+      finish_reason=<FinishReason.STOP: 'STOP'>,
+      index=0
+    ),
+  ],
+  model_version='gemini-2.5-flash',
+  parsed=<dict len=10>,
+  
+RESP.text: '{"evidence_standard_met": false, "evidence_standard_met_reason": "Images do not show the claimed object part (rear bumper).", "risk_flags": "wrong_object_part;wrong_object;claim_mismatch;damage_not_visible", "issue_type": "dent", "object_part": "rear_door;rear_quarter_panel", "claim_status": "not_enough_information", "claim_status_justification": "Neither img_1 nor img_2 shows the rear bumper of the vehicle. img_1 shows a dent on the rear door and quarter panel of a silver car. img_2 shows the front of a different dark-colored car with no visible damage.", "supporting_image_ids": "none", "valid_image": false, "severity": "medium"}'
+
+=== PARSING JSON ===
+OK
+[ 7/44] user_011        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 503/unavailable; retrying after 0.9s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "Images show two different broken headlights, raising questions about the specific claim and incident.",
+  "risk_flags": "text_instruction_present;wrong_object;claim_mismatch;user_history_risk;manual_review_required",
+  "issue_type": "broken_part",
+  "object_part": "headlight",
+  "claim_status": "supported",
+  "claim_status_justification": "Image img_1 shows a severely shattered front headlight. Image img_2 shows a different front headlight with significant damage and missing parts. Both images support the claim of a broken headlight, but they depict different headlights, raising questions about the specific claim.",
+  "supporting_image_ids": "img_1;img_2",
+  "valid_image": false,
+  "severity": "high"
+}"""
+          ),
+        ],
+        role='model
+RESP.text: '{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "Images show two different broken headlights, raising questions about the specific claim and incident.",\n  "risk_flags": "text_instruction_present;wrong_object;claim_mismatch;user_history_risk;manual_review_required",\n  "issue_type": "broken_part",\n  "object_part": "headlight",\n  "claim_status": "supported",\n  "claim_status_justification": "Image img_1 shows a severely shattered front headlight. Image img_2 shows a different front headlight with significant damage and missing parts. Both images support the claim of a broken headlight, but they depict different headlights, raising questions about the specific claim.",\n  "supporting_image_ids": "img_1;img_2",\n  "valid_image": false,\n  "severity": "high"\n}'
+
+=== PARSING JSON ===
+OK
+[ 8/44] user_018        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""```json
+{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "Images do not show the claimed object part (taillight) and instead show damage to a different part of the car.",
+  "risk_flags": "wrong_object_part;damage_not_visible;claim_mismatch;manual_review_required",
+  "issue_type": "broken_part",
+  "object_part": "front_headlight",
+  "claim_status": "contradicted",
+  "claim_status_justification": "The customer claimed a 'cracked taillight' and explicitly stated 'No, taillight only' when asked about the front headlight. However, the provided images clearly show severe damage to the front right headlight, hood, and front bumper of the car, including a broken headlight and significant dents. No taillight or damage to the rear of the car is visible in any image.",
+  "supporting_image_ids": "none",
+  "va
+RESP.text: '```json\n{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "Images do not show the claimed object part (taillight) and instead show damage to a different part of the car.",\n  "risk_flags": "wrong_object_part;damage_not_visible;claim_mismatch;manual_review_required",\n  "issue_type": "broken_part",\n  "object_part": "front_headlight",\n  "claim_status": "contradicted",\n  "claim_status_justification": "The customer claimed a \'cracked taillight\' and explicitly stated \'No, taillight only\' when asked about the front headlight. However, the provided images clearly show severe damage to the front right headlight, hood, and front bumper of the car, including a broken headlight and significant dents. No taillight or damage to the rear of the car is visible in any image.",\n  "supporting_image_ids": "none",\n  "valid_image": true,\n  "severity": "high"\n}\n```'
+
+=== PARSING JSON ===
+OK
+[ 9/44] user_014        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""{
+  "evidence_standard_met": true,
+  "evidence_standard_met_reason": "The image clearly shows a severe crack on the windshield, directly supporting the claim.",
+  "risk_flags": "none",
+  "issue_type": "crack",
+  "object_part": "windshield",
+  "claim_status": "supported",
+  "claim_status_justification": "The image (img_1) clearly displays a significant starburst crack pattern on the windshield, originating from a central impact point, which directly supports the customer's claim of a windshield crack.",
+  "supporting_image_ids": "img_1",
+  "valid_image": true,
+  "severity": "high"
+}"""
+          ),
+        ],
+        role='model'
+      ),
+      finish_reason=<FinishReason.STOP: 'STOP'>,
+      index=0
+    ),
+  ],
+  model_version='gemini-2.5-flash',
+  parsed=<dict len=10>,
+  response_id='5Hg1apThN4bbjuMPp9yXcQ',
+  sdk_ht
+RESP.text: '{\n  "evidence_standard_met": true,\n  "evidence_standard_met_reason": "The image clearly shows a severe crack on the windshield, directly supporting the claim.",\n  "risk_flags": "none",\n  "issue_type": "crack",\n  "object_part": "windshield",\n  "claim_status": "supported",\n  "claim_status_justification": "The image (img_1) clearly displays a significant starburst crack pattern on the windshield, originating from a central impact point, which directly supports the customer\'s claim of a windshield crack.",\n  "supporting_image_ids": "img_1",\n  "valid_image": true,\n  "severity": "high"\n}'
+
+=== PARSING JSON ===
+OK
+[10/44] user_017        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""```json
+{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "Images depict two different laptop models; one shows no damage, contradicting the claim, while the other shows severe screen damage but is a different device.",
+  "risk_flags": "wrong_object;claim_mismatch;manual_review_required",
+  "issue_type": "unknown",
+  "object_part": "screen",
+  "claim_status": "not_enough_information",
+  "claim_status_justification": "Image 1 shows an undamaged rose gold laptop screen, contradicting the claim of a crack. Image 2 shows a severely shattered screen on a silver laptop, which is a different model than the one in Image 1. It is unclear which laptop the claim refers to.",
+  "supporting_image_ids": "none",
+  "valid_image": false,
+  "severity": "unknown"
+}
+```"""
+          ),
+        ],
+        role='model'
+
+RESP.text: '```json\n{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "Images depict two different laptop models; one shows no damage, contradicting the claim, while the other shows severe screen damage but is a different device.",\n  "risk_flags": "wrong_object;claim_mismatch;manual_review_required",\n  "issue_type": "unknown",\n  "object_part": "screen",\n  "claim_status": "not_enough_information",\n  "claim_status_justification": "Image 1 shows an undamaged rose gold laptop screen, contradicting the claim of a crack. Image 2 shows a severely shattered screen on a silver laptop, which is a different model than the one in Image 1. It is unclear which laptop the claim refers to.",\n  "supporting_image_ids": "none",\n  "valid_image": false,\n  "severity": "unknown"\n}\n```'
+
+=== PARSING JSON ===
+OK
+[11/44] user_018        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""```json
+{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "The image clearly shows the keyboard, which is the claimed object part, but no signs of liquid damage or coffee stains are visible, contradicting the claim.",
+  "risk_flags": "claim_mismatch;damage_not_visible",
+  "issue_type": "none",
+  "object_part": "keyboard",
+  "claim_status": "contradicted",
+  "claim_status_justification": "The provided image (img_1) shows the laptop keyboard entirely clean and free of any visible liquid, stains, or residue, directly contradicting the customer's claim of 'keyboard liquid damage'.",
+  "supporting_image_ids": "none",
+  "valid_image": true,
+  "severity": "none"
+}
+```"""
+          ),
+        ],
+        role='model'
+      ),
+      finish_reason=<FinishReason.STOP: 'STOP'>,
+      index=0
+    ),
+  ],
+  model
+RESP.text: '```json\n{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "The image clearly shows the keyboard, which is the claimed object part, but no signs of liquid damage or coffee stains are visible, contradicting the claim.",\n  "risk_flags": "claim_mismatch;damage_not_visible",\n  "issue_type": "none",\n  "object_part": "keyboard",\n  "claim_status": "contradicted",\n  "claim_status_justification": "The provided image (img_1) shows the laptop keyboard entirely clean and free of any visible liquid, stains, or residue, directly contradicting the customer\'s claim of \'keyboard liquid damage\'.",\n  "supporting_image_ids": "none",\n  "valid_image": true,\n  "severity": "none"\n}\n```'
+
+=== PARSING JSON ===
+OK
+[12/44] user_019        
+Using model: gemini-2.5-flash (attempt 1/5)
+finish_reason: None
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: GenerateContentResponse(
+  automatic_function_calling_history=[],
+  candidates=[
+    Candidate(
+      content=Content(
+        parts=[
+          Part(
+            text="""{
+  "evidence_standard_met": false,
+  "evidence_standard_met_reason": "Images are insufficient to verify the screen crack claim. Only hinge damage is visible.",
+  "risk_flags": "low_light_or_glare;wrong_object;claim_mismatch;manual_review_required",
+  "issue_type": "broken_part",
+  "object_part": "hinge",
+  "claim_status": "not_enough_information",
+  "claim_status_justification": "Image img_1 clearly shows a broken hinge and separated casing, supporting the hinge damage claim. However, no images show a cracked screen as claimed, and img_2 and img_3 are stock images.",
+  "supporting_image_ids": "img_1",
+  "valid_image": false,
+  "severity": "high"
+}"""
+          ),
+        ],
+        role='model'
+      ),
+      finish_reason=<FinishReason.STOP: 'STOP'>,
+      index=0
+    ),
+  ],
+  model_version='gemini-2.5-flash',
+  pa
+RESP.text: '{\n  "evidence_standard_met": false,\n  "evidence_standard_met_reason": "Images are insufficient to verify the screen crack claim. Only hinge damage is visible.",\n  "risk_flags": "low_light_or_glare;wrong_object;claim_mismatch;manual_review_required",\n  "issue_type": "broken_part",\n  "object_part": "hinge",\n  "claim_status": "not_enough_information",\n  "claim_status_justification": "Image img_1 clearly shows a broken hinge and separated casing, supporting the hinge damage claim. However, no images show a cracked screen as claimed, and img_2 and img_3 are stock images.",\n  "supporting_image_ids": "img_1",\n  "valid_image": false,\n  "severity": "high"\n}'
+
+=== PARSING JSON ===
+OK
+[13/44] user_020        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 503/unavailable; retrying after 0.9s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 503/unavailable; retrying after 2.1s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 503/unavailable; retrying after 4.6s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 28.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.201578719s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.201578719s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.201578719s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[14/44] user_025        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.604220368s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.604220368s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.604220368s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[15/44] user_026        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 55.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.789951139s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.789951139s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.789951139s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[16/44] user_027        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.593662831s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.593662831s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.593662831s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[17/44] user_028        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 55.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.133535669s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.133535669s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.133535669s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[18/44] user_029        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.966421237s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.966421237s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.966421237s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[19/44] user_030        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 55.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.378310697s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.378310697s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.378310697s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[20/44] user_031        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 47.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.82991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, '
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.82991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'ty
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.82991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue': '2...
+Parsing returned None; using default schema
+OK
+[21/44] user_032        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.916019991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.916019991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.916019991s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[22/44] user_034        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.388552551s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.388552551s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.388552551s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[23/44] user_036        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 50.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.851293444s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.851293444s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.851293444s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[24/44] user_037        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 55.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.407195486s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.407195486s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.407195486s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[25/44] user_038        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 49.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.549634513s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.549634513s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.549634513s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[26/44] user_039        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 54.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.947595891s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.947595891s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.947595891s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[27/44] user_040        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 49.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.710009186s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.710009186s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.710009186s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[28/44] user_041        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 47.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.866948228s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.866948228s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.866948228s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[29/44] user_042        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.506037163s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.506037163s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.506037163s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[30/44] user_043        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 53.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.151054287s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.151054287s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.151054287s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[31/44] user_044        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.515857591s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.515857591s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.515857591s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[32/44] user_045        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 52.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.967152225s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.967152225s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.967152225s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[33/44] user_047        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 50.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.37338079s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.37338079s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.37338079s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue':...
+Parsing returned None; using default schema
+OK
+[34/44] user_046        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 50.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.554975713s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.554975713s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.554975713s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[35/44] user_034        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 50.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.920136197s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.920136197s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.920136197s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[36/44] user_042        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.685912582s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.685912582s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.685912582s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[37/44] user_022        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 50.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.745837536s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.745837536s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.745837536s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[38/44] user_016        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 47.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.907423323s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.907423323s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.907423323s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[39/44] user_033        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 51.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 57.733835482s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.733835482s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 57.733835482s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[40/44] user_045        
+Using model: gemini-2.5-flash (attempt 1/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 48.0s
+
+Using model: gemini-2.5-flash (attempt 2/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 3/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 59.0s
+
+Using model: gemini-2.5-flash (attempt 4/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+Using model: gemini-2.5-flash (attempt 5/5)
+Received 429 RESOURCE_EXHAUSTED; retrying after 60.0s
+
+=== RAW GEMINI RESPONSE ===
+RAW_RESPONSE_OBJECT: ClientError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 58.152458455s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'
+RESP.text: None
+
+=== PARSING JSON ===
+extract_json_from_text: failed parsing candidate JSON slice: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.152458455s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type':
+extract_json_from_text: failed parsing regex-captured JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+candidate snippet: {'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}
+extract_json_from_text: all attempts failed; direct parse error: ('Extra data: line 1 column 5 (char 4)',)
+extract_json_from_text: raw text preview:
+ 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.152458455s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue'...
+Parsing returned None; using default schema
+OK
+[41/44] user_041        

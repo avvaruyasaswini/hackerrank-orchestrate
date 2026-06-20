@@ -101,14 +101,36 @@ def analyze_claim(image_paths: list[Path], user_claim: str, claim_object: str) -
     """Analyze claim with images and user_claim text using expanded schema.
     Returns the full JSON schema with all required fields.
     """
-    api_key = os.environ.get("GEMINI_API_KEY")
-    client = genai.Client(api_key=api_key)
+    API_KEYS = [
+        os.environ.get("GEMINI_API_KEY_1"),
+        os.environ.get("GEMINI_API_KEY_2"),
+        os.environ.get("GEMINI_API_KEY_3"),
+        os.environ.get("GEMINI_API_KEY_4"),
+        os.environ.get("GEMINI_API_KEY_5"),
+    ]
 
-    # Upload all images
-    file_refs = []
-    for img_path in image_paths:
-        file_ref = client.files.upload(file=str(img_path))
-        file_refs.append(file_ref)
+    current_key = 0
+    exhausted_keys = set()
+
+    # DEBUG: Validate keys are loaded
+    loaded_keys_count = sum(1 for k in API_KEYS if k is not None)
+    print(f"[DEBUG] Loaded {loaded_keys_count}/5 API keys from environment")
+
+    def get_next_available_key():
+        """Get the next available key. Raises if all keys exhausted."""
+        nonlocal current_key, exhausted_keys
+        available = [i for i in range(len(API_KEYS)) if i not in exhausted_keys]
+        if not available:
+            raise Exception(
+                f"All {len(API_KEYS)} Gemini API keys exhausted. "
+                f"Tried keys: {sorted(exhausted_keys)}. "
+                "Please wait and try again later, or add more API keys."
+            )
+        current_key = available[0]
+        return API_KEYS[current_key]
+
+    client = genai.Client(api_key=API_KEYS[current_key])
+    print(f"[DEBUG] Initialized client with API key index {current_key + 1}/5")
 
     # Build prompt with both images and claim text
     prompt = f"""You are analyzing a damage claim for a {claim_object}.
@@ -138,9 +160,7 @@ REQUIRED OUTPUT FIELDS:
 Return ONLY valid JSON."""
 
     # Build contents with text prompt and all image files
-    contents = [types.Part.from_text(text=prompt)]
-    for file_ref in file_refs:
-        contents.append(file_ref)
+    # NOTE: This will be rebuilt for each key in try_model()
 
     # Create Pydantic schema for structured output
     try:
@@ -171,11 +191,23 @@ Return ONLY valid JSON."""
     max_output_tokens = int(os.environ.get("GENAI_MAX_OUTPUT_TOKENS", "4096"))
 
     def try_model(model_name: str) -> tuple[bool, object]:
+        nonlocal client, current_key
         attempt = 0
         while attempt <= max_retries:
             attempt += 1
             print(f"\nUsing model: {model_name} (attempt {attempt}/{max_retries+1})")
             try:
+                # Upload all images with current key (re-uploads on key rotation)
+                file_refs = []
+                for img_path in image_paths:
+                    file_ref = client.files.upload(file=str(img_path))
+                    file_refs.append(file_ref)
+
+                # Build contents with text prompt and all image files
+                contents = [types.Part.from_text(text=prompt)]
+                for file_ref in file_refs:
+                    contents.append(file_ref)
+
                 if schema is not None:
                     schema_dict = schema
                     cfg = types.GenerateContentConfig(
@@ -203,26 +235,51 @@ Return ONLY valid JSON."""
                 status_code = getattr(e, 'status_code', None)
                 is_503 = status_code == 503 or '503' in err_str or 'UNAVAILABLE' in err_str or 'Unavailable' in err_str
                 is_429 = status_code == 429 or '429' in err_str or 'RESOURCE_EXHAUSTED' in err_str
+                is_403 = status_code == 403 or '403' in err_str or 'PERMISSION_DENIED' in err_str
+
+                print(f"[DEBUG] Error on key {current_key + 1}/5: status_code={status_code}, is_403={is_403}, is_429={is_429}, is_503={is_503}")
+                print(f"[DEBUG] Error message: {err_str[:200]}")
 
                 if is_429:
-                    import re
-                    m = re.search(r"retryDelay[^0-9]*(\d+(?:\.\d+)?)s", err_str, re.I)
-                    if m:
-                        retry_seconds = float(m.group(1))
-                        wait = min(max(1.0, retry_seconds + 2.0), 600.0)
-                        print(f"Received 429 RESOURCE_EXHAUSTED; retrying after {wait:.1f}s")
-                        import time
-                        time.sleep(wait)
-                        if attempt <= max_retries:
-                            continue
+                    import re, time, random
+                    # Mark current key as exhausted and rotate
+                    exhausted_keys.add(current_key)
+                    available_keys = [i for i in range(len(API_KEYS)) if i not in exhausted_keys]
+
+                    if available_keys:
+                        next_key_idx = available_keys[0]
+                        print(f"[DEBUG] 429 detected on key {current_key + 1}/5. Rotating to key {next_key_idx + 1}/5")
+                        current_key = next_key_idx
+                        client = genai.Client(api_key=API_KEYS[current_key])
+                        print(f"[DEBUG] Created new client with key {current_key + 1}/5")
+                        # Retry with fresh key immediately
+                        continue
                     else:
-                        if attempt <= max_retries:
-                            wait = base_backoff * (2 ** (attempt - 1))
-                            import random, time
-                            wait = wait * (0.8 + 0.4 * random.random())
-                            print(f"Received 429 RESOURCE_EXHAUSTED; retrying after {wait:.1f}s (exponential backoff)")
-                            time.sleep(wait)
-                            continue
+                        # All keys exhausted
+                        raise Exception(
+                            f"All {len(API_KEYS)} Gemini API keys quota exhausted. "
+                            f"Unable to continue processing. Please try again after quota resets."
+                        )
+
+                if is_403:
+                    # Mark key as denied and rotate (same logic as 429)
+                    exhausted_keys.add(current_key)
+                    available_keys = [i for i in range(len(API_KEYS)) if i not in exhausted_keys]
+
+                    if available_keys:
+                        next_key_idx = available_keys[0]
+                        print(f"[DEBUG] 403 PERMISSION_DENIED on key {current_key + 1}/5. Rotating to key {next_key_idx + 1}/5")
+                        current_key = next_key_idx
+                        client = genai.Client(api_key=API_KEYS[current_key])
+                        print(f"[DEBUG] Created new client with key {current_key + 1}/5")
+                        # Retry with fresh key immediately
+                        continue
+                    else:
+                        # All keys denied
+                        raise Exception(
+                            f"All {len(API_KEYS)} Gemini API keys denied access (403 PERMISSION_DENIED). "
+                            f"Check project configuration and API enablement."
+                        )
 
                 if is_503:
                     if attempt <= max_retries:
